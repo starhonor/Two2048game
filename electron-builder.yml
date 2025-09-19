@@ -1,0 +1,30 @@
+appId: com.electron.two2048
+productName: Two2048
+copyright: Copyright © 2025
+directories:
+  output: dist
+  buildResources: icons
+files:
+  - "**/*"
+  - "!**/*.{iml,o,hprof,orig,pyc,pyo,rbc,swp,csproj,sln,xproj}"
+  - "!.editorconfig"
+  - "!**/._*"
+  - "!**/electron-builder.{yaml,yml,json,json5,toml}"
+  - "!{.eslintignore,.eslintrc.cjs,.eslintrc.js,.eslintrc.json,.eslintrc.yaml,.eslintrc.yml,.prettierignore,.prettierrc,.prettierrc.cjs,.prettierrc.js,.prettierrc.json,.prettierrc.toml,.prettierrc.yaml,.prettierrc.yml}"
+  - "!{.env,.env.*,.npmrc,.yarnrc,.yarnrc.yml}"
+  - "!{yarn.lock,package-lock.json,npm-shrinkwrap.json,pnpm-lock.yaml}"
+  - "!*.{iml,hprof,orig,pyc,pyo,rbc,swp}"
+win:
+  icon: icons/app-icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: true
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Two2048

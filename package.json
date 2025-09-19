@@ -1,0 +1,71 @@
+{
+  "name": "two2048",
+  "version": "1.0.0",
+  "description": "A 2048 game",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron-forge start",
+    "package": "electron-forge package",
+    "make": "electron-forge make",
+    "build-win": "node package-win.js",
+    "build-store": "electron-builder build --publish always",
+    "pack-appx": "electron-builder build --win --x64 --appx"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^7.9.0",
+    "@electron-forge/maker-squirrel": "^7.9.0",
+    "@electron-forge/maker-zip": "^7.9.0",
+    "@electron-forge/plugin-auto-unpack-natives": "^7.9.0",
+    "@electron-forge/plugin-fuses": "^7.9.0",
+    "@electron-forge/plugin-webpack": "^7.9.0",
+    "@electron/fuses": "^1.8.0",
+    "electron": "^38.1.0",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "electron-squirrel-startup": "^1.0.1"
+  },
+  "build": {
+    "appId": "com.electron.two2048",
+    "productName": "Two2048",
+    "win": {
+      "target": [
+        {
+          "target": "appx",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icons/app-icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Two2048"
+    },
+    "asar": true,
+    "compression": "maximum",
+    "removePackageScripts": true,
+    "appx": {
+      "identityName": "Two2048",
+      "publisher": "CN=YourPublisherName",
+      "publisherDisplayName": "Your Company Name",
+      "applicationId": "Two2048",
+      "showNameOnTiles": true
+    },
+    "extraResources": [
+      {
+        "from": "assets",
+        "to": "assets",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ]
+  }
+}
